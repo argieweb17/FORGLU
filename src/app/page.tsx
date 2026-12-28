@@ -1,4 +1,5 @@
 import Image from "next/image";
+import AnimatedStats from "./animated-stats";
 
 const navigation = [
   { href: "#home", label: "Home" },
@@ -207,23 +208,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="highlights" aria-label="Company highlights">
-          <div className="highlight-shade" />
-          <div className="highlight-grid">
-            <div className="highlight-item">
-              <strong>13</strong>
-              <span>Specialized engineers</span>
-            </div>
-            <div className="highlight-item">
-              <strong>42</strong>
-              <span>Years of service</span>
-            </div>
-            <div className="highlight-item">
-              <strong>55</strong>
-              <span>Completed projects</span>
-            </div>
-          </div>
-        </section>
+        <AnimatedStats />
 
         <section className="projects section-pad" id="projects" aria-labelledby="projects-title">
           <div className="section-heading">
