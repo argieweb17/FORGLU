@@ -9,7 +9,7 @@ const stats = [
 ];
 
 function Counter({ value, label }: { value: number; label: string }) {
-  const [count, setCount] = useState(value);
+  const [count, setCount] = useState(0);
   const numberRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -25,7 +25,10 @@ function Counter({ value, label }: { value: number; label: string }) {
         started = true;
         observer.disconnect();
 
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          setCount(value);
+          return;
+        }
 
         const duration = 1500;
         const startTime = performance.now();
@@ -57,7 +60,8 @@ function Counter({ value, label }: { value: number; label: string }) {
   return (
     <div className="highlight-item">
       <strong>
-        <span ref={numberRef}>{count}</span>
+        <span ref={numberRef} aria-hidden="true">{count}</span>
+        <span className="sr-only">{value}</span>
       </strong>
       <span>{label}</span>
     </div>
