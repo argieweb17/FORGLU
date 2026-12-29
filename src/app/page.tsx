@@ -116,6 +116,53 @@ function ServiceIcon({ name }: { name: ServiceIconName }) {
   }
 }
 
+function AnimatedTitleLine({
+  text,
+  accent = false,
+  delayOffset = 0,
+}: {
+  text: string;
+  accent?: boolean;
+  delayOffset?: number;
+}) {
+  const characterCount = text.replaceAll(" ", "").length;
+  const center = (characterCount - 1) / 2;
+  const titleWords = text.split(" ");
+
+  const words = titleWords.flatMap((word, wordIndex) => {
+    const wordOffset = titleWords
+      .slice(0, wordIndex)
+      .reduce((offset, previousWord) => offset + previousWord.length, 0);
+
+    const wordElement = (
+      <span className="hero-title-word" key={`${word}-${wordIndex}`}>
+        {Array.from(word).map((character, index) => (
+          <span
+            className="hero-title-character"
+            key={index}
+            style={{
+              animationDelay: `${delayOffset + Math.abs(wordOffset + index - center) * 45}ms`,
+            }}
+          >
+            {character}
+          </span>
+        ))}
+      </span>
+    );
+
+    return wordIndex === 0 ? [wordElement] : [" ", wordElement];
+  });
+
+  return (
+    <span
+      className={`hero-title-line${accent ? " hero-title-line-accent" : ""}`}
+      aria-hidden="true"
+    >
+      {words}
+    </span>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -166,9 +213,9 @@ export default function Home() {
           <div className="hero-shade" />
           <div className="hero-content">
             <p className="hero-kicker">Building dreams, crafting legacies</p>
-            <h1 id="hero-title">
-              G. Uymatiao Jr.
-              <span>Construction</span>
+            <h1 id="hero-title" aria-label="G. Uymatiao Jr. Construction">
+              <AnimatedTitleLine text="G. Uymatiao Jr." />
+              <AnimatedTitleLine text="Construction" accent delayOffset={180} />
             </h1>
             <p className="hero-tagline">Where precision meets fashion.</p>
             <a className="button button-light" href="#contact">
@@ -297,7 +344,6 @@ export default function Home() {
       </main>
 
       <footer className="site-footer">
-        <div className="footer-pattern" aria-hidden="true" />
         <div className="footer-content">
           <a href="#home" className="footer-brand" aria-label="Back to top">
             <Image

@@ -180,12 +180,42 @@ summary:focus-visible {
   text-transform: uppercase;
 }
 
-.hero h1 span {
+.hero-title-line {
   display: block;
+}
+
+.hero-title-line-accent {
   color: #b6e4a5;
   font-size: 0.59em;
   letter-spacing: 0.19em;
   line-height: 1.45;
+}
+
+.hero-title-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero-title-character {
+  display: inline-block;
+  animation: hero-letter-pop 560ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes hero-letter-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(0.55em) scale(0.65);
+  }
+
+  68% {
+    opacity: 1;
+    transform: translateY(-0.12em) scale(1.12);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .hero-tagline {
@@ -419,13 +449,13 @@ summary:focus-visible {
 
 .highlight-item strong {
   color: #b8e4a5;
-  font-size: clamp(3.1rem, 6vw, 5rem);
+  font-size: clamp(4rem, 8vw, 7rem);
   font-weight: 700;
   letter-spacing: -0.06em;
   line-height: 1;
 }
 
-.highlight-item span {
+.highlight-item > span {
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -653,11 +683,6 @@ summary:focus-visible {
   color: var(--white);
 }
 
-.footer-pattern {
-  height: 64px;
-  background: url("/images/backgrounds/conNectbg1.png") center 47% / cover no-repeat;
-}
-
 .footer-content {
   display: flex;
   min-height: 290px;
@@ -844,7 +869,7 @@ summary:focus-visible {
     font-size: clamp(2.7rem, 12vw, 5rem);
   }
 
-  .hero h1 span {
+  .hero-title-line-accent {
     font-size: 0.51em;
     letter-spacing: 0.14em;
   }
@@ -902,7 +927,7 @@ summary:focus-visible {
   }
 
   .highlight-item {
-    grid-template-columns: 5rem 1fr;
+    grid-template-columns: 7rem 1fr;
     justify-items: start;
     align-items: center;
     border-right: 0;
@@ -916,10 +941,10 @@ summary:focus-visible {
   }
 
   .highlight-item strong {
-    font-size: 3rem;
+    font-size: clamp(3.75rem, 14vw, 4.5rem);
   }
 
-  .highlight-item span {
+  .highlight-item > span {
     font-size: 0.65rem;
   }
 
@@ -977,5 +1002,9 @@ summary:focus-visible {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .hero-title-character {
+    animation-delay: 0ms !important;
   }
 }
