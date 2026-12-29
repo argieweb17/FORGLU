@@ -217,7 +217,7 @@ export default function Home() {
               <AnimatedTitleLine text="G. Uymatiao Jr." />
               <AnimatedTitleLine text="Construction" accent delayOffset={180} />
             </h1>
-            <p className="hero-tagline">Where precision meets fashion.</p>
+            <p className="hero-tagline">Where precision meets craftsmanship.</p>
             <a className="button button-light" href="#contact">
               Contact us today <span aria-hidden="true">↗</span>
             </a>
@@ -345,14 +345,6 @@ export default function Home() {
 
       <footer className="site-footer">
         <div className="footer-content">
-          <a href="#home" className="footer-brand" aria-label="Back to top">
-            <Image
-              src="/images/brand/logobrightcolor.png"
-              alt="G. Uymatiao Jr. Construction"
-              width={310}
-              height={45}
-            />
-          </a>
           <nav className="footer-nav" aria-label="Footer navigation">
             {navigation.map((item) => (
               <a key={item.href} href={item.href}>
@@ -363,13 +355,21 @@ export default function Home() {
           <p className="footer-label">Get in touch</p>
           <div className="social-links">
             <a href="https://www.facebook.com/glujr" target="_blank" rel="noreferrer" aria-label="Facebook">
-              f
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="currentColor" d="M27.5 43V26.2h5.7l.9-6.5h-6.6v-4.1c0-1.9.6-3.2 3.3-3.2h3.5V6.6c-.6-.1-2.7-.3-5.2-.3-5.2 0-8.8 3.2-8.8 9v4.4h-5.9v6.5h5.9V43h7.2Z" />
+              </svg>
             </a>
             <a href="mailto:glubrosdevtcorp@gmail.com" aria-label="Email">
-              @
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                <path d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7" />
+              </svg>
             </a>
             <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">
-              ◎
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.7" cy="6.7" r="0.8" fill="currentColor" stroke="none" />
+              </svg>
             </a>
           </div>
           <p className="copyright">2026 <span aria-hidden="true">│</span> G. Uymatiao Jr. Construction</p>
