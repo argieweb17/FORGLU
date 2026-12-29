@@ -372,7 +372,7 @@ export default function Home() {
               ◎
             </a>
           </div>
-          <p className="copyright">2024 <span aria-hidden="true">│</span> G. Uymatiao Jr. Construction</p>
+          <p className="copyright">2026 <span aria-hidden="true">│</span> G. Uymatiao Jr. Construction</p>
         </div>
       </footer>
     </>
